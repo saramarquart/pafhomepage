@@ -50,12 +50,15 @@ test("11 · no page uses localStorage/sessionStorage or loads anything from anot
       Object.defineProperty(window, n, { configurable: true, get() { window.__storage.push(n); return d.get.call(window); } });
     }
   });
+  // One page at a time, so the budget grows with the site; "networkidle" is best effort only:
+  // since Playwright 1.64 a page with a streaming video may never count as idle.
+  test.setTimeout(30000 + pages.length * 15000);
   const net = await setup(context, {});
   for (const p of pages) {
     await context.clearCookies();
-    await page.goto(base(false) + "/" + p);
-    await page.waitForLoadState("networkidle");
+    await page.goto(base(false) + "/" + p, { waitUntil: "load" });
     await page.mouse.wheel(0, 20000);   // also lets lazy images and videos start loading
+    await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.__storage), p).toEqual([]);
   }
