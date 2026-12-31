@@ -31,3 +31,8 @@
   and open a Pull Request into main with gh pr create. Sara reviews and merges the
   ones she wants live — do not merge PRs yourself.
 - Keep each PR small and focused on one change so Sara can pick and choose.
+
+## Package updates
+
+Finished every week: `README.md`, "Package updates (paf-fleet)". Before you start something new, look at what waits
+(`gh pr list --author app/dependabot`), say so, and offer to finish it first.
