@@ -65,3 +65,20 @@ It's pure static, so it hosts anywhere:
 ## Notes on the copy
 - Every product is framed as **Alternative** (replace) or **Booster** (extend), with benefit chips leading on **supply security, price stability and reliability**; sustainability appears as a supporting benefit, never the headline.
 - All figures are the ones you gave (2 sites, 30,000 MT, GFSI). The impact section's `*`-marked lines (CO₂ etc.) are illustrative — replace with verified numbers before publishing.
+
+## Package updates (paf-fleet)
+
+Goal: all our apps run current versions, and the same ones, so that none drifts behind.
+
+- **Every Monday** Dependabot opens the updates for this repository. Patch updates merge on their own once the checks
+  are green; everything else waits for somebody.
+- **Every Monday** paf-fleet, our internal overview, checks what still waits and reminds the owner. It never merges or
+  deploys.
+- **In the same week** whoever works on this app, a person or an AI tool, finishes what waits: security fixes first,
+  one pull request at a time.
+- Go to the versions our newest app runs. A big step (Next.js, React, TypeScript, Node, Python) is a pull request of
+  its own. Known problems and their fixes: `upgrade-playbook.md` in paf-fleet (ask Sara for it).
+- Finished means: the checks are green, it is released the way this app always is, and somebody looked at the live
+  app.
+- Nothing is held back silently. Whatever has to wait stands here with the reason and the date. Held back now:
+  nothing.
